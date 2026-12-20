@@ -5,7 +5,7 @@
 // LaTeX Workshop extension. Saving a .tex file compiles it and shows the PDF
 // beside the source.
 {
-  "name": "Ximera sandbox",
+  "name": "BAWL-STEM Newsletter",
   // The same image the GitHub build uses, so a file that compiles here
   // compiles there.
   "image": "texlive/texlive:latest",

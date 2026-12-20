@@ -204,7 +204,7 @@ jobs:
         run: |
           v=${GITHUB_SHA::7}
           find dist \( -name '*.html' -o -name '*-a11y.js' \) -exec sed -i "s/\(-a11y\.js\)'/\1?v=$v'/g" {} +
-          grep -q "answer-a11y.js?v=$v'" dist/links/main.html
+          grep -rq --include='*.html' "answer-a11y.js?v=$v'" dist
           grep -q "math-a11y.js?v=$v'" dist/answer-a11y.js
 
       # A tagged, accessible PDF of every activity, made from the same .tex
@@ -291,7 +291,7 @@ jobs:
       - name: Add start page
         run: |
           if [ ! -f dist/index.html ]; then
-            printf '%s\n' '<!DOCTYPE html>' '<html lang="en"><head><meta charset="utf-8">' '<title>Ximera Sandbox</title>' '<meta http-equiv="refresh" content="0; url=sandbox.html">' '</head><body><p><a href="sandbox.html">Ximera Sandbox</a></p></body></html>' > dist/index.html
+            printf '%s\n' '<!DOCTYPE html>' '<html lang="en"><head><meta charset="utf-8">' '<title>BAWL-STEM Newsletter</title>' '<meta http-equiv="refresh" content="0; url=newsletter.html">' '</head><body><p><a href="newsletter.html">BAWL-STEM Newsletter</a></p></body></html>' > dist/index.html
           fi
 
       # Page structure for screen readers (.github/page-structure.pl):

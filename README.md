@@ -1,54 +1,59 @@
-# Ximera Sandbox
+# BAWL-STEM Newsletter
 
-A small Ximera course for trying things out. It is built with the npm-based
-Ximera toolchain (`tex4npm` and the `@ximera/*` packages), which turns LaTeX
-sources into a static website. GitHub Actions does the build; nothing has to be
-installed on your own computer.
+The BAWL-STEM newsletter, one issue for each month. Each issue is published
+as a web page and as a tagged, accessible PDF made from the same LaTeX file.
 
-**New to GitHub?** [GETTING-STARTED.md](GETTING-STARTED.md) walks through making
-your own copy of this course and publishing it as a website, step by step.
+- Website: https://jeffrey-kuan.github.io/BAWL-STEM-Newsletter/
+- Made from the template https://github.com/Jeffrey-Kuan/ximera-sandbox
+
+The site is built with the npm-based Ximera toolchain (`tex4npm` and the
+`@ximera/*` packages), which turns LaTeX sources into a static website.
+GitHub Actions does the build on every push; nothing has to be installed on
+your own computer.
 
 ## What is here
 
-    src/sandbox.tex            the course ("xourse") file: title and list of activities
-    src/preamble.tex           macros shared by every activity
-    src/first-steps/main.tex   one example of each basic question type
-    src/lines/main.tex         a short activity with a TikZ picture
-    src/intent/main.tex        test page for MathML intent (screen readers)
-    src/matrices/main.tex      answer boxes inside matrices and vectors
-    src/tables/main.tex        tables with header cells a screen reader can announce
-    src/showcase/main.tex      one example of every accessibility feature, for testing
-    src/intent.cfg             MathJax setup for intent: \xmunits, \xmabs
-    src/custom.css             site-specific styling
-    static/                    hand-written pages, copied into the site as they are
-    known-issues.json          known problems in LaTeX itself (pattern, explanation, fix), shown by the
-                               TeXShop GitHub-PDF engine and Ask Copilot when a compile fails
-    latex/ximera-components.sty  loads \answer, multipleChoice, hint and the other interactive pieces
-    latex/xm-a11y.4ht            web accessibility of foldable, expandable, hint, theorems, footnotes
-    latex/xm-links.4ht           section numbers in \ref; a paragraph after display math
-    latex/xm-table.4ht           accessible tabularray tables on the web: rowhead, xmcolhead, caption, summary
-    static/answer-a11y.js      screen reader support for \answer boxes, loaded on every page
-    static/choice-a11y.js      ordinary radio buttons and checkboxes for \choice
-    static/check-button-a11y.js the Check button says "Correct" or "Incorrect" once an answer is checked
-    static/word-choice-a11y.js a named, keyboard-friendly drop-down list for \wordChoice
-    static/collapse-a11y.js    opens and closes expandable, accordion and hint
-    static/alt-a11y.js         gives pictures their \xmalt description as real alt text
-    static/links-a11y.js       equation numbers in \ref and \eqref; links move the focus to their target
-    static/answer-box/         the stock answer box on its own page, without (before)
-                               and with (after) MathJax's assistive MathML
-    latex/xmintent.sty         the \xm... commands for LaTeX (web version of TailorSwiftBot.sty)
-    .devcontainer/             editing environment for GitHub Codespaces
-    package.json               the Ximera packages the build uses
-    tex4npm.config.js          where sources live (src) and where output goes (dist)
+    src/newsletter.tex         the course ("xourse") file: the site's title and the list of issues
+    src/2026-12/main.tex       the December 2026 issue
+    src/preamble.tex           macros shared by every issue
+    src/custom.css             styling, including the accessibility styles
+    src/intent.cfg             MathJax setup for MathML intent (\xmunits, \xmabs, ...)
+    latex/                     the style files the issues load, and the accessibility settings for the web page
+    static/                    helper scripts for screen readers, copied into the site as they are
+    TailorSwiftBot_Dec_2026/   the package that makes the tagged PDFs
     .github/workflows/deploy.yml   the build, and publishing to GitHub Pages
 
-## Adding an activity
+The files in `latex/`, `static/`, `src/custom.css`, `src/intent.cfg` and
+`TailorSwiftBot_Dec_2026/` are copies from ximera-sandbox, where they are
+developed. Change them there first and copy them here again.
 
-1. Create a folder under `src/` with a `main.tex` in it, for example
-   `src/my-topic/main.tex`. Copying `src/first-steps/main.tex` is the easiest start.
-2. Add `\activity{my-topic/main}` to `src/sandbox.tex`.
+## Adding an issue
+
+1. Create a folder under `src/` named for the year and month, with a
+   `main.tex` in it, for example `src/2027-01/main.tex`. Copying
+   `src/2026-12/main.tex` is the easiest start.
+2. Add `\activity{2027-01/main}` to `src/newsletter.tex`, after the last one.
 3. Push. The Actions tab shows a green check when the site builds, or a red X
    with the LaTeX error if it does not.
+
+An issue is an ordinary Ximera file: `\documentclass{ximera}`, the shared
+preamble, a title, an abstract, and the text. It does not contain
+`\DocumentMetadata` or load `TailorSwiftBot`; the build adds those when it
+makes the PDF.
+
+## Tagged PDFs
+
+Besides its web page, each issue is published as a tagged PDF:
+`2026-12/main.pdf` next to `2026-12/main.html`. Each page has a link to its
+PDF at the top. The build compiles the issue a second time with LuaLaTeX,
+with tagging switched on and `TailorSwiftBot_Dec_2026.sty` loaded before the
+class. An issue that LuaLaTeX cannot compile gets no PDF and no link, and
+the build shows a warning saying why.
+
+A picture needs a description: write `\xmalt{...}` directly after it. A
+table written with `tblr` (tabularray) and the settings `rowhead`,
+`xmcolhead`, `caption` and `summary` has header cells a screen reader can
+announce, on the web page and in the PDF.
 
 ## Building without publishing
 
@@ -56,29 +61,7 @@ Every build attaches the finished site to its run as a download named
 `website` (Actions tab, open the run, look under Artifacts). To build only
 and never publish to GitHub Pages, create a repository variable `PUBLISH`
 with the value `false` under Settings > Secrets and variables > Actions >
-Variables. `GETTING-STARTED.md` has the steps.
-
-## Tagged PDFs
-
-Besides its web page, each activity is published as a tagged, accessible
-PDF made from the same `.tex` file: `first-steps/main.pdf` next to
-`first-steps/main.html`, and so on. Each page has a link to its PDF at the
-top. The build compiles the activity a second time with LuaLaTeX, with
-tagging switched on and `TailorSwiftBot_Dec_2026/TailorSwiftBot_Dec_2026.sty`
-loaded before the class; nothing has to be added to the activity. The
-`\xm...` commands put the same MathML intent into the PDF as into the web
-page. An activity that LuaLaTeX cannot compile gets no PDF and no link, and
-the build shows a warning saying why.
-
-In the PDF an `\answer{...}` is printed as a blank line, tagged so that a
-screen reader says "blank space"; the answer itself is not shown. An answer
-marked as given, `\answer[given]{...}`, is still printed. The check mark that
-print normally puts on the correct `\choice` is left out as well.
-
-A `tblr` table (tabularray) is typeset in the PDF as a `tabular`, because
-LaTeX can tag those: its cells become table cells with header rows and
-columns taken from `rowhead` and `xmcolhead`. The author's table is not
-changed; `TailorSwiftBot_Dec_2026.sty` does the conversion.
+Variables.
 
 ## Editing in a Codespace
 
@@ -108,17 +91,6 @@ stops by itself after 30 minutes without activity.
 
 Overleaf's Recompile button only makes a PDF preview. It does not run the web
 build, so the Actions run is the real check.
-
-## MathML intent
-
-`src/intent.cfg` makes `\xmunits{cm}` and `\xmabs{x}` (inside math) carry the
-MathML `intent` attribute on the web page, so NVDA or JAWS with MathCAT reads
-them as a unit and as an absolute value. It also turns on MathJax's assistive
-MathML for every formula on the site. The build inserts the file into
-`ximera.cfg`; delete `src/intent.cfg` to switch all of this off.
-
-The commands are only defined for the web page. The PDF pass of the build
-reports them as undefined and carries on.
 
 ## Workarounds in this repository
 
