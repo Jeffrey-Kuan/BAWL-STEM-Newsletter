@@ -14,7 +14,7 @@ your own computer.
 ## What is here
 
     src/newsletter.tex         the course ("xourse") file: the site's title and the list of issues
-    src/2026-12/main.tex       the December 2026 issue
+    src/2026-12/Dec_2026_Newsletter.tex   the December 2026 issue
     src/preamble.tex           macros shared by every issue
     src/custom.css             styling, including the accessibility styles
     src/intent.cfg             MathJax setup for MathML intent (\xmunits, \xmabs, ...)
@@ -29,10 +29,12 @@ developed. Change them there first and copy them here again.
 
 ## Adding an issue
 
-1. Create a folder under `src/` named for the year and month, with a
-   `main.tex` in it, for example `src/2027-01/main.tex`. Copying
-   `src/2026-12/main.tex` is the easiest start.
-2. Add `\activity{2027-01/main}` to `src/newsletter.tex`, after the last one.
+1. Create a folder under `src/` named for the year and month, with the
+   issue's `.tex` file in it, for example `src/2027-01/Jan_2027_Newsletter.tex`.
+   The file can have any name. Copying `src/2026-12/Dec_2026_Newsletter.tex`
+   is the easiest start.
+2. Add the issue to `src/newsletter.tex`, after the last one, as folder and
+   file name without `.tex`: `\activity{2027-01/Jan_2027_Newsletter}`.
 3. Push. The Actions tab shows a green check when the site builds, or a red X
    with the LaTeX error if it does not.
 
@@ -43,8 +45,9 @@ makes the PDF.
 
 ## Tagged PDFs
 
-Besides its web page, each issue is published as a tagged PDF:
-`2026-12/main.pdf` next to `2026-12/main.html`. Each page has a link to its
+Besides its web page, each issue is published as a tagged PDF with the
+same name: `2026-12/Dec_2026_Newsletter.pdf` next to
+`2026-12/Dec_2026_Newsletter.html`. Each page has a link to its
 PDF at the top. The build compiles the issue a second time with LuaLaTeX,
 with tagging switched on and `TailorSwiftBot_Dec_2026.sty` loaded before the
 class. An issue that LuaLaTeX cannot compile gets no PDF and no link, and
