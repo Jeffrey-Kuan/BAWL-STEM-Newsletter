@@ -41,3 +41,59 @@
 
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\dfn}{\textit}
+
+%% The newsletter's masthead: \newslettertitle, used in place of \maketitle
+%% or \arXmaketitle. It prints the title large with a rule under it, then
+%% the issue number and the author, then the abstract as an opening line
+%% (with no "Abstract" label), then a list of the sections, "In this issue".
+%% \issue{1} before it gives the issue number. Section headings carry no
+%% numbers. On the web page it is Ximera's own \maketitle: the page has its
+%% title, and the list of sections is in the side bar already.
+%% In the PDF: no running head (it repeated the title in italics), and
+%% the text is set ragged right with no words broken across lines, which
+%% keeps the spaces between words even. With the class's own text width
+%% this gives lines of about 65 characters.
+\ifdefined\HCode\else
+  \pagestyle{plain}
+  \AtBeginDocument{\raggedright\hyphenpenalty=10000 \exhyphenpenalty=10000 }
+\fi
+\setcounter{secnumdepth}{0}
+\makeatletter
+\newcommand{\issue}[1]{\gdef\nl@issue{#1}}
+\let\nl@issue\@empty
+\ifdefined\HCode
+  \newcommand{\newslettertitle}{\maketitle}
+\else
+  \newcommand{\newslettertitle}{%
+    \par
+    \begingroup
+      \parindent\z@
+      % The title is the page's top heading (H1) in the tagged PDF.
+      {\raggedright\@ifundefined{tsb@ximera@tagtitle}{}{\tsb@ximera@tagtitle{1}}%
+       \huge\bfseries\color{linkcolor}\@title\par}%
+      \vskip .5em
+      {\color{linkcolor}\hrule height 2pt}%
+      \vskip .7em
+      {\large\ifx\nl@issue\@empty\else Issue \nl@issue\quad\textbullet\quad\fi\@author\par}%
+      \@ifundefined{theabstract}{\let\theabstract\@empty}{}%
+      \ifx\theabstract\@empty\else
+        \vskip 1.2em
+        {\large\raggedright\theabstract\par}%
+      \fi
+      \vskip 1.4em
+      {\bfseries In this issue\par}%
+      \vskip .3em
+      % one plain line for each section, with dots to its page number
+      \def\l@section{\@dottedtocline{1}{0em}{0em}}%
+      \@starttoc{toc}%
+      \vskip .8em
+      {\color{linkcolor}\hrule height .6pt}%
+      \vskip 1.6em
+    \endgroup
+    \@ifundefined{c@titlenumber}{}{%
+      \addtocounter{titlenumber}{1}%
+      \setcounter{problem}{0}\setcounter{section}{0}\setcounter{subsection}{0}}%
+    \@afterindentfalse
+    \@afterheading}
+\fi
+\makeatother
