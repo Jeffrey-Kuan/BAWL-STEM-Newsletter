@@ -16,6 +16,23 @@
 %% the web page and in the tagged PDF.
 \usepackage{tabularray}
 
+%% A sans-serif text font in the tagged PDF, which is made with LuaLaTeX.
+%% (The web page is built with another engine, which cannot load fontspec,
+%% and takes its fonts from the style sheet.)
+\ifdefined\directlua
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Heros}
+\fi
+
+%% Links in the PDF in a colour that stands out from the text. (The class
+%% makes them nearly black.) This blue has enough contrast with the white
+%% page, 6.3 to 1, and with the black text around it, 3.3 to 1. The web
+%% page takes its link colours from the style sheet.
+\ifdefined\HCode\else
+  \definecolor{linkcolor}{HTML}{1A5FB4}
+  \hypersetup{colorlinks=true, allcolors=linkcolor}
+\fi
+
 %% \arXmaketitle is the article-style title block of TailorSwiftBot, which
 %% is loaded only when the tagged PDF is made. On the web page, where that
 %% package is not loaded, it is Ximera's own \maketitle. With this line an
