@@ -5,7 +5,7 @@
 \author{Jeffrey Kuan}
 \issue{1}
 
-\hypersetup{pdftitle={BAWL--STEM December 2026 Newsletter}, pdfauthor={Jeffrey Kuan}}
+\hypersetup{pdftitle={BAWL-STEM December 2026 Newsletter}, pdfauthor={Jeffrey Kuan}}
   
 \begin{document}
 \begin{abstract}
@@ -13,29 +13,65 @@ The December 2026 issue.
 \end{abstract}
 \newslettertitle
 
-\section{A New MacOS Desktop Application}
+\section{A New macOS Desktop Application}
 
-While I have always valued equity in opportunities across socioeconomic differences among my students and colleagues, only recently have I connected accessibility (for people with disabilities) with accessibility (in the financial sense). As the saying goes, ``necessity is the mother of invention, just like Taylor Swift is the Mother of Swifties,'' and in this case the immediate need was my student who needed to collaborate on a TeX file with me, but could neither afford an Overleaf Pro subscription, nor could her computer handle a 10GB TeXLive 2026 download. While we were willing to pay \$130 for a yearly Overleaf subscription, she graduates in May and I wanted to be good stewards of  resources at THE Ohio State University. 
+While I have always valued equity in opportunities across socioeconomic differences among my students and colleagues, only recently have I connected accessibility (for people with disabilities) with accessibility (in the financial sense). As the saying goes, ``necessity is the mother of invention, just like Taylor Swift is the Mother of Swifties,'' and in this case the immediate need was my student who needed to collaborate on a TeX file with me, but could neither afford an Overleaf Pro subscription, nor could her computer handle a 10GB TeX Live 2026 download. While the math department was willing to pay \$130 for a yearly Overleaf subscription, she graduates in May and I wanted to be a good steward of resources at THE Ohio State University. 
 
-The app runs on a Mac computer, and is free to use. Only 160MB of storage is required, and the user interface is nearly identical to usual compilation on a Mac with TeXShop. The TeX compilation runs on GitHub, which provides 2000 free minutes per month, which is more than enough time unless your life has gone horribly astray.  \href{http://www.tailorswiftbot.com}{More details} can be found at my website.
+The app runs on a Mac computer, and is free to use. Only about 100MB of storage is required, and the user interface is nearly identical to usual compilation on a Mac with TeXShop. The TeX compilation runs on GitHub, which provides 2000 free minutes per month, which is more than enough time unless your life has gone horribly astray.  \href{https://tailorswiftbot.com/texshop-github-setup/}{More details about the app} can be found at my website.
 
+
+
+
+\section{A WCAG 2.1 AA* Research Paper on arXiv}
+Whenever I hear about someone making a tagged PDF, I am reminded of Jeff Goldblum's line from Jurassic Park: ``Your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.'' In the case of research articles, however, PDFs are not going anywhere. Authors, including myself, are very particular about how papers are formatted, and for archival reasons the research paper shouldn't be editable. 
+
+In a first for me, I was able to upload a TeX-written WCAG 2.1 AA* compliant PDF to arXiv. It will take some context to explain why this was not as simple as it seems. The preprint server arXiv generally requires authors to submit the TeX source code, and then the TeX is compiled to a PDF on their website. However, arXiv currently does not support compilation with LuaLaTeX, which is the recommended way to make tagged PDFs from TeX code. This is not a criticism of arXiv: returning to the topic of socioeconomic differences, they are a non-profit organization and are not exactly rolling around in the resources necessary to support LuaLaTeX. You can only upload a PDF to arXiv if it was not typeset with LaTeX.
+
+Now, I need to explain what ``typeset with LaTeX'' means. As a cultural norm, a LaTeX file should compile without using other programs. The idea is that someone else should be able to compile the same PDF as the author. My own workflow uses the macOS App, which runs a script that temporarily edits the LaTeX code so that it can compile a PDF. As such, technically there is no self-contained TeX code I can upload to arXiv that would produce the same PDF. In this way, my paper went through a loophole in arXiv's rules. 
+
+The \href{https://github.com/Jeffrey-Kuan/new-paper}{GitHub repository} and the \href{https://arxiv.org/abs/2612.04633}{arXiv research paper} are both publicly available.
+
+*Except that I forgot the title in the PDF's metadata.
+
+
+\section{Ximera Updates}
+I have finished my remediation of Ximera for WCAG 2.1 AA compliance. It will go through an accessibility review at The Ohio State University, which I'm sure will catch mistakes I made. Of course, I will fix those mistakes immediately, in part because I've already requested to be paid by the Ximera Foundation. In the next month or so, I hope to add some dyslexia-friendly features, which technically are not part of WCAG 2.1 AA. Right now, the most pressing remaining work is to move the code onto the new server -- Ximera now deploys on GitHub Pages, which solves the previous security and compute issues. 
 
 \section{Community Connections}
 
-\section{Ximera Updates}
+I had the pleasure of giving several presentations in November and December!
 
-\section{A WCAG2.1AA research paper on arXiv}
-Whenever I hear about someone making a tagged PDF, I am reminded of Jeff Goldblum's line from Jurassic Park: ``your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.'' In the case of research articles, however, PDFs are not going anywhere. Authors, including myself, are very particular about how papers are formatted, and for archival reasons the research paper shouldn't be editable. 
+First, I gave a two-hour webinar on writing LaTeX code that will produce accessible documents. \href{http://go.osu.edu/latexpdfwebinar}{The recording and slides} are online. Thanks to the Ximera Foundation for paying for the live captioner!
 
-In a first for me, I was able to upload a TeX--written WCAG2.1AA compliant PDF to arXiv (if you ignore that I forgot the title in the PDF's metadata). It will take some context to explain why this was not as simple as it seems. The preprint server arXiv generally requires authors to submit the TeX source code, and then the TeX is compiled to a PDF on their website. However, arXiv currently does not support compilation with LuaLaTeX, which is how tagged PDFs are made from TeX code. This is not a criticism of arXiv: returning to the topic of socioeconomic differences, they are a non--profit organization and are not exactly rolling around in the resources necessary to support LuaLaTeX. 
+Second, I traveled to New York City to visit Tayler Resnick from CUNY, and also spoke to their group via Teams about my work. Thanks to the Ximera Foundation for paying for my travel! I was fortunate that there was also a research talk that I was able to attend that day. Not that it matters, but I wanted to know about the importance of time reversibility in the KPZ universality class.
 
-\href{}{Github repository}
+Finally, I traveled to the MAA Northeastern Section Fall 2026 Meeting at Southern New Hampshire University, and gave a workshop with Lauren Segar at Section NExT on how to use Ximera for accessibility. Thanks to the Ximera Foundation for paying for my travel!
 
-\section{Tailor Swift Bot gmail}
-
+\section{Tailor Swift Bot Gmail}
+My \href{https://tailorswiftbot.com/instructions/}{bot} now has 17 subscribed users, of whom 16 put real email addresses and more than zero actually use the system. I technically lose money when people use it, and I hope to lose even more money! I will be like Wikipedia begging for donations soon. 
 
 
 \section{Technical Updates}
 
+The package that makes the tagged PDFs is now \verb|TailorSwiftBot_Dec_2026.sty|, version 2.11. Compared with \verb|TailorSwiftBot_Nov_2026.sty|, version 2.8, there are three changes in the PDF:
+
+\begin{itemize}
+\item Links made by \verb|\ref|, \verb|\eqref| and \verb|\cite| now say what they point to. The visible text of such a link is a bare number, so a screen reader used to say ``1''. Now it says ``Equation 1'', ``Theorem 3.1'' or ``Citation 2''. This is automatic, and nothing changes in print.
+\item The new command \verb|\xmsuper| is for a superscript that is a label, not a power. For example, \verb|\xmsuper{p}^{\alpha}_{t}| prints the same as before, but is read ``p subscript t superscript alpha'' and not ``p to the power of alpha''. I made a decision, as a mathematician, to read the subscript first.
+\item The function commands, such as those made with \verb|\xmnewfunction|, now recognize an evaluation point typed with a size, such as \verb|\left( x \right)| or \verb|\bigl( x \bigr)|.
+\end{itemize}
+
+The \href{https://github.com/Jeffrey-Kuan/ximera-sandbox/tree/main/TailorSwiftBot_Dec_2026}{December package is on GitHub}.
+
+There was also an annoying surprise. The November 2026 LaTeX release renamed the tags it uses for headings and titles. My build on GitHub was set up to fetch the newest TeX Live on every run, so my PDFs there broke: whole sections were tagged as headings, and the theorem headings that depend on them came out at the wrong levels. Overleaf uses the pre-November TeX Live 2026, so the same file still worked there. The package now asks LaTeX what each heading tag is called, so it works on both. I feel embarrassed, since the same thing happened in November 2025.
+
+On the Ximera web pages, the changes in December were:
+
+\begin{itemize}
+\item Numbered equations can be read by NVDA.
+\item Links to equations, theorems and citations say what they point to, as in the PDF.
+\item Each page has a language, its title as the top heading, and heading levels without a gap.
+\item On narrow screens, wide formulas, links, pictures and the top bar fit without sideways scrolling.
+\end{itemize}
 
 \end{document}
